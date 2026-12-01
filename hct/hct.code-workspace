@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../para-practica01/datos"
+		},
+		{
+			"path": "../../para-practica01/.vscode"
+		}
+	],
+	"settings": {}
+}

@@ -1,0 +1,61 @@
+# Levanta SQL Server y crea la base de datos
+name: edufuturo-db
+
+services:
+  # Servidor SQL Server
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    # Acepta la licencia, zona horaria y clave (la clave está en .env)
+    environment:
+      ACCEPT_EULA: "Y"
+      TZ: America/Lima
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+    # Puerto de tu PC : puerto del contenedor
+    ports:
+      - "1434:1433"
+    # Guarda los datos aunque apagues el contenedor
+    volumes:
+      - datos-sql:/var/opt/mssql
+    networks:
+      - red
+    # Avisa cuando SQL Server ya está listo
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  # Ejecuta db.sql solo si la base todavía no existe
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./src/main/resources/sql/db.sql:/init/db.sql:ro
+    networks:
+      - red
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        SQLCMD="/opt/mssql-tools18/bin/sqlcmd -S db -U sa -P $$MSSQL_SA_PASSWORD -C -b -I"
+        EXISTE=$$($$SQLCMD -h -1 -W -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.databases WHERE name='edufuturo_db'")
+        if [ "$$(echo "$$EXISTE" | tr -d '[:space:]')" = "0" ]; then
+          $$SQLCMD -i /init/db.sql
+          echo "Base de datos creada"
+        else
+          echo "La base ya existe, no se toca"
+        fi
+
+# Red compartida con el backend
+networks:
+  red:
+    name: edufuturo-net
+
+# Volumen donde viven los datos
+volumes:
+  datos-sql:
