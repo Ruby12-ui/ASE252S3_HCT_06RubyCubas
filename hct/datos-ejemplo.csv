@@ -1,0 +1,13 @@
+remitente,lugar_trabajo,destinatario,tipo_doc,n_doc,telefono,gmail,peso,tamano,ubigeo_id,direccion
+Carlos Rojas,Almacén Central,Ana Torres,DNI,45678912,987654321,ana.torres@gmail.com,2.5,1.2,1,Av. Larco 123
+Carlos Rojas,Almacén Central,Pedro Quispe,DNI,12345678,912345678,pedro.quispe@gmail.com,5,2,3,Jr. Lima 456
+Lucía Paredes,Sucursal Norte,María Flores,DNI,23456789,923456789,maria.flores@gmail.com,1.8,0.8,2,Calle Los Pinos 78
+Lucía Paredes,Sucursal Norte,Jorge Salazar,DNI,34567891,934567891,jorge.salazar@gmail.com,7.2,3,5,Av. Grau 910
+Carlos Rojas,Almacén Central,Rosa Mendoza,DNI,56789123,945678912,rosa.mendoza@gmail.com,3.4,1.5,7,Jr. Sucre 202
+Diego Vargas,Sucursal Sur,Luis Herrera,DNI,67891234,956789123,luis.herrera@gmail.com,0.9,0.5,10,Calle Mercaderes 15
+Diego Vargas,Sucursal Sur,Carmen Ríos,DNI,78912345,967891234,carmen.rios@gmail.com,4.1,2.2,11,Av. Ejército 330
+Lucía Paredes,Sucursal Norte,Hugo Castillo,DNI,89123456,978912345,hugo.castillo@gmail.com,6.6,2.8,13,Av. El Sol 450
+Carlos Rojas,Almacén Central,Elena Vega,DNI,91234567,989123456,elena.vega@gmail.com,2.2,1,4,Calle Las Flores 61
+Diego Vargas,Sucursal Sur,Mateo Díaz,DNI,10234567,990234567,mateo.diaz@gmail.com,8.0,3.5,12,Pasaje Libertad 9
+Lucía Paredes,Sucursal Norte,Sofía Ramos,DNI,20345678,901345678,sofia.ramos@gmail.com,1.1,0.6,14,Jr. Ayacucho 118
+Carlos Rojas,Almacén Central,Andrés Núñez,DNI,30456789,912456780,andres.nunez@gmail.com,3.9,1.7,8,Av. Sáenz Peña 77
